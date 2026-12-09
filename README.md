@@ -67,3 +67,17 @@ Back up `data/db.json` and `uploads/` regularly. Do not commit or publicly share
 # scctweb
 # ommmsds
 # scctpayment
+
+## Hosting (24/7, own domain)
+
+This app writes to `data/db.json` and `uploads/`, so it needs a host with a **persistent disk** (serverless hosts like Vercel will lose data).
+
+Render (Starter plan + Disk) or Railway (Hobby + Volume):
+
+1. Create a new **Web Service** from this GitHub repo. Build: `npm install`, Start: `npm start`.
+2. Add a disk/volume mounted at `/var/data`.
+3. Add environment variables from `.env.example`, including `DATA_DIR=/var/data/data` and `UPLOAD_DIR=/var/data/uploads`. On first start the bundled data and images are copied onto the disk.
+4. Settings → Custom Domain → add your domain, then add the CNAME/A record shown there at your domain registrar.
+5. Set `PUBLIC_BASE_URL` to `https://your-domain.com` and add the Razorpay webhook `https://your-domain.com/api/payments/webhook`.
+
+Shared hosting with a "Setup Node.js App" option (cPanel/Hostinger Business) also works: upload the code, set the start file to `server.js`, and add the same environment variables there.

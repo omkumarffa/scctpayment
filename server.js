@@ -11,8 +11,11 @@ const razorpay=require('./lib/razorpay');
 const payments=require('./lib/payments');
 const PORT = Number(process.env.PORT || 3000);
 const ROOT = __dirname;
-const DB_FILE = path.join(ROOT, 'data', 'db.json');
-const UPLOAD_DIR = path.join(ROOT, 'uploads');
+// DATA_DIR / UPLOAD_DIR let a host mount a persistent disk outside the code folder, so redeploys keep data.
+const DATA_DIR = process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : path.join(ROOT, 'data');
+const DB_FILE = path.join(DATA_DIR, 'db.json');
+const SEED_DB_FILE = path.join(ROOT, 'data', 'db.json');
+const UPLOAD_DIR = process.env.UPLOAD_DIR ? path.resolve(process.env.UPLOAD_DIR) : path.join(ROOT, 'uploads');
 const sessions = new Map();
 const collections = ['events','faculty','members','faqs'];
 const deletingEvents = new Set();
@@ -49,12 +52,13 @@ async function syncSheetOnce(settings,payload){
  return result;
 }
 fs.mkdirSync(path.dirname(DB_FILE), {recursive:true}); fs.mkdirSync(UPLOAD_DIR, {recursive:true});
+if(!fs.existsSync(DB_FILE)){fs.copyFileSync(SEED_DB_FILE,DB_FILE);const bundled=path.join(ROOT,'uploads');if(bundled!==UPLOAD_DIR&&fs.existsSync(bundled))for(const f of fs.readdirSync(bundled)){const to=path.join(UPLOAD_DIR,f);if(!fs.existsSync(to))fs.copyFileSync(path.join(bundled,f),to);}}
 
 function readDB(){return JSON.parse(fs.readFileSync(DB_FILE,'utf8'));}
 function writeDB(db){const tmp=DB_FILE+'.tmp';fs.writeFileSync(tmp,JSON.stringify(db,null,2));fs.renameSync(tmp,DB_FILE);}
 function hashPassword(password,salt=crypto.randomBytes(16).toString('hex')){const hash=crypto.scryptSync(String(password),salt,64).toString('hex');return `${salt}:${hash}`;}
 function verifyPassword(password,stored){try{const [salt,expected]=stored.split(':');const actual=crypto.scryptSync(String(password),salt,64);const target=Buffer.from(expected,'hex');return actual.length===target.length&&crypto.timingSafeEqual(actual,target);}catch{return false;}}
-function seed(){const db=readDB(),password=process.env.ADMIN_PASSWORD||'';if(password.length<12||verifyPassword(password,LEGACY_DEFAULT_HASH))return;if(!db.users.length){const email=String(process.env.ADMIN_EMAIL||'').trim().toLowerCase();if(!email)return console.error('ADMIN_EMAIL is not set; no admin account was created.');db.users.push({id:crypto.randomUUID(),email,passwordHash:hashPassword(password)});writeDB(db);return;}let changed=false;for(const user of db.users){if(isLegacyPassword(user)){user.passwordHash=hashPassword(password);changed=true;}}if(changed)writeDB(db);}
+function seed(){const db=readDB(),password=process.env.ADMIN_PASSWORD||'',envEmail=String(process.env.ADMIN_EMAIL||'').trim().toLowerCase();let changed=false;if(envEmail&&db.users.length===1&&db.users[0].email!==envEmail){db.users[0].email=envEmail;changed=true;}if(password.length>=12&&!verifyPassword(password,LEGACY_DEFAULT_HASH)){if(!db.users.length){if(envEmail){db.users.push({id:crypto.randomUUID(),email:envEmail,passwordHash:hashPassword(password)});changed=true;}else console.error('ADMIN_EMAIL is not set; no admin account was created.');}else for(const user of db.users){if(isLegacyPassword(user)){user.passwordHash=hashPassword(password);changed=true;}}}if(changed)writeDB(db);}
 seed();
 function send(res,status,data,headers={}){const body=typeof data==='string'?data:JSON.stringify(data);res.writeHead(status,{'Content-Type':typeof data==='string'?'text/plain; charset=utf-8':'application/json; charset=utf-8','X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin',...headers});res.end(body);}
 function parseCookies(req){return Object.fromEntries((req.headers.cookie||'').split(';').map(x=>x.trim()).filter(Boolean).map(x=>{const i=x.indexOf('=');return [x.slice(0,i),decodeURIComponent(x.slice(i+1))]}));}
