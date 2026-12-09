@@ -1,0 +1,108 @@
+{
+  "users": [
+    {
+      "id": "072d06b3-b1c0-41af-b8d2-cd4d55c2f5df",
+      "email": "admin@gmail.com",
+      "passwordHash": "6996dc1faffba685625748c8abfac7f7:b38a0caebf64a1d855e12253590075c91520b7eb868f7ebdd675c3c66fca9b572366f62d3fdb26818cc06867d26b60df6d64ab75a0449ebec1d7562d2ee5a06f"
+    }
+  ],
+  "settings": {
+    "festivalName": "GALAXIA i-FEST 2026",
+    "tagline": "WHERE MUSIC MEETS THE COSMOS",
+    "description": "A celebration of talent, creativity and student energy. Discover events, bring your team together and be part of Galaxia i-Fest.",
+    "organizer": "Sanpada College of Commerce & Technology",
+    "year": "2026",
+    "location": "Sanpada College of Commerce & Technology, Navi Mumbai",
+    "heroLogo": "GALAXIA|i-FEST",
+    "primaryColor": "#ed1024",
+    "registrationMessage": "Your event registration has been received. The event team will contact you with further details.",
+    "collegeTitle": "Sanpada College of Commerce & Technology",
+    "collegeIntro": "Established in 2004, Sanpada College of Commerce & Technology nurtures students through quality education and opportunities for academic, professional and personal development.",
+    "collegeDetails": "The college offers programmes across commerce, management and technology, and encourages participation in cultural festivals, sports, seminars, industrial visits and NSS activities. It is affiliated with the University of Mumbai for its degree programmes.",
+    "collegeAddress": "Plot No. 3, 4, 5, Sector 2, Sanpada (W), Behind Sanpada Railway Station, Navi Mumbai – 400705",
+    "collegeWebsite": "https://scct.edu.in/",
+    "sheetWebhookUrl": "https://script.google.com/macros/s/AKfycbxewuAEj7HJvS1imvnjxon28NoQSMo24_wXxtX-fS7sn3WfasBEMTuRgsKOsvgaYNZhsQ/exec",
+    "sheetWebhookToken": "91f8c54a75aa5e0ff688f9e0835390c2b9399ab4f457d6ca4157454669b04b41"
+  },
+  "events": [
+    {
+      "title": "Football",
+      "category": "game",
+      "day": "Day 2",
+      "date": "Thu, 17 Dec 2026 ",
+      "time": "· 8:00 AM onwards",
+      "venue": "St. Mary's ICSE, Koparkhairane Court",
+      "contact": "7506680526",
+      "description": "5 players per side (5-a-side). 2 rolling substitutes.\nDuration: 10 minutes + 2 minute break + 10 minutes.\nThe referee's decision is final.\nLots and draws are finalised only by the organising committee.\nTeam members cannot be changed after registration until the end of the competition.\nChanges in rules, schedule, or draws are at the discretion of the WCCBM sports committee.",
+      "rules": "5 players per side (5-a-side). 2 rolling substitutes.\nDuration: 10 minutes + 2 minute break + 10 minutes.\nThe referee's decision is final.\nLots and draws are finalised only by the organising committee.\nTeam members cannot be changed after registration until the end of the competition.\nChanges in rules, schedule, or draws are at the discretion of the WCCBM sports committee.",
+      "image": "/uploads/1796819636761-bccf8f274c.jpg",
+      "paymentType": "Paid",
+      "price": 1,
+      "formFields": "1 Member Name*",
+      "id": "item-1796809472469-z99ix"
+    },
+    {
+      "title": "asadds",
+      "category": "asdsa",
+      "day": "Day 1",
+      "date": "sdasd",
+      "time": "asds",
+      "venue": "asd",
+      "contact": "sadas",
+      "description": "asdsdsads",
+      "rules": "asddas d",
+      "image": "/uploads/1796819851411-3aaf03b0dd.gif",
+      "paymentType": "Free",
+      "price": 0,
+      "formFields": "",
+      "id": "item-1796819902062-mce9u"
+    }
+  ],
+  "members": [],
+  "faqs": [
+    {
+      "question": "Is there any age limit?",
+      "answer": "Open to all college students & guests. Carry valid college ID.",
+      "id": "item-1796820766767-riim6"
+    }
+  ],
+  "registrations": [
+    {
+      "id": "3377b1f6-5f66-4b8a-84f6-b966699d44f2",
+      "name": "chaitanya parab",
+      "email": "sckchaitanya8@gmail.com",
+      "phone": "08356027286",
+      "amount": 1,
+      "status": "New",
+      "answers": {
+        "name": "chaitanya parab",
+        "year": "First year",
+        "email": "sckchaitanya8@gmail.com",
+        "phone": "08356027286",
+        "college": "sfsdfds",
+        "custom_0": "om"
+      },
+      "college": "sfsdfds",
+      "eventId": "item-1796809472469-z99ix",
+      "createdAt": "2026-12-09T12:23:06.405Z",
+      "eventTitle": "apex",
+      "paymentType": "Paid",
+      "paymentStatus": "Paid",
+      "paymentId": "pay_U9wsM02Vu8dhEr",
+      "paymentLinkId": "plink_U9wlCiXoB1nK2T",
+      "paidAt": "2026-12-09T12:31:03.569Z",
+      "sheetSynced": true
+    }
+  ],
+  "faculty": [
+    {
+      "id": "item-1796782108014-2yfse",
+      "name": "Apex",
+      "role": "Jdheneg sndhe bdhdbd hdb",
+      "event": "Hebdvd bk",
+      "description": "Hdbdbdjbd d\nVdndbdd\n\nBcbxbn",
+      "contact": "Bdndd",
+      "image": "/uploads/1796819636761-bccf8f274c.jpg"
+    }
+  ]
+}
